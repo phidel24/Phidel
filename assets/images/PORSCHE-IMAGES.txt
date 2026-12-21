@@ -1,0 +1,5 @@
+Add these three Porsche project screenshots/photos:
+porsche-01.jpg
+porsche-02.jpg
+porsche-03.jpg
+The case-study gallery is already wired to these filenames.

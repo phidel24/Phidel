@@ -1,64 +1,53 @@
-const body = document.body;
-const themeToggle = document.getElementById('themeToggle');
-const themeLabel = document.getElementById('themeLabel');
-const savedTheme = localStorage.getItem('fidelia-theme');
-if (savedTheme === 'light') body.classList.add('light');
-function updateThemeButton() {
-  const light = body.classList.contains('light');
-  themeLabel.textContent = light ? 'Dark mode' : 'Light mode';
-  themeToggle.setAttribute(
-    'aria-label',
-    light ? 'Switch to dark theme' : 'Switch to light theme'
-  );
-  themeToggle.querySelector('.theme-icon').textContent = light ? '☾' : '☼';
-}
-updateThemeButton();
-themeToggle.addEventListener('click', () => {
-  body.classList.toggle('light');
-  localStorage.setItem(
-    'fidelia-theme',
-    body.classList.contains('light') ? 'light' : 'dark'
-  );
-  updateThemeButton();
-});
+const yearElement = document.getElementById('year');
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-const glow = document.querySelector('.cursor-glow');
-window.addEventListener('pointermove', (e) => {
-  glow.style.left = `${e.clientX}px`;
-  glow.style.top = `${e.clientY}px`;
-});
+// Motion preference toggle for the whole site.
+(() => {
+  const button = document.querySelector('.footer-motion-toggle');
+  const label = document.querySelector('.footer-motion-state');
+  if (!button || !label || !window.matchMedia) return;
 
-const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
-let ticking = false;
-function parallax() {
-  const y = window.scrollY;
-  parallaxEls.forEach((el) => {
-    const speed = Number(el.dataset.parallax || 0);
-    const rect = el.getBoundingClientRect();
-    const offset = (rect.top + rect.height / 2 - innerHeight / 2) * speed;
-    el.style.transform = `translate3d(0, ${offset * -1}px, 0)`;
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'portfolio-motion-choice-v1';
+  let choice = null;
+  try {
+    const saved = window.localStorage.getItem(key);
+    if (saved === 'on' || saved === 'off') choice = saved;
+  } catch {
+    // The preference still works in this page if storage is unavailable.
+  }
+  let enabled = false;
+
+  function apply() {
+    enabled = choice === null ? !media.matches : choice === 'on';
+    document.documentElement.dataset.motion = enabled ? 'on' : 'off';
+    button.setAttribute('aria-pressed', String(enabled));
+    label.textContent = enabled ? 'on' : 'off';
+    window.dispatchEvent(new Event('portfolio-motion-change'));
+  }
+
+  button.addEventListener('click', () => {
+    choice = enabled ? 'off' : 'on';
+    try { window.localStorage.setItem(key, choice); } catch {}
+    apply();
   });
-  ticking = false;
-}
-window.addEventListener(
-  'scroll',
-  () => {
-    if (!ticking) {
-      requestAnimationFrame(parallax);
-      ticking = true;
-    }
-  },
-  { passive: true }
-);
-parallax();
-
-const observer = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    }),
-  { threshold: 0.12 }
-);
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-document.getElementById('year').textContent = new Date().getFullYear();
+  const systemChanged = () => { if (choice === null) apply(); };
+  if (media.addEventListener) media.addEventListener('change', systemChanged);
+  else if (media.addListener) media.addListener(systemChanged);
+  window.addEventListener('storage', event => {
+    if (event.key !== key) return;
+    choice = event.newValue === 'on' || event.newValue === 'off' ? event.newValue : null;
+    apply();
+  });
+  // Re-read a saved preference when a previous page returns from browser history.
+  window.addEventListener('pageshow', () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      if (saved === 'on' || saved === 'off') choice = saved;
+      else if (saved === null && media.matches !== undefined) choice = null;
+    } catch {}
+    apply();
+  });
+  apply();
+  button.hidden = false;
+})();

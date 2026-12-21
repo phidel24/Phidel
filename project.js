@@ -1,110 +1,175 @@
-const data = {
-  'metrics-dashboard': {
-    title: 'Metrics Dashboard',
-    kicker: 'Professional project · Chatdesk',
-    intro: 'Turning operational data into something teams could actually use.',
-    role: 'Software Engineer',
-    tags: ['React', 'Groovy', 'REST APIs'],
-    visual: 'metrics',
-    note: 'This was professional work completed at Chatdesk. The case study intentionally excludes proprietary information, internal screenshots, customer data and private implementation details.',
-    sections: [
-      [
-        'The problem',
-        'Support activity can be difficult to understand when information is spread across different product verticals. The dashboard was designed to make operational metrics easier to see and reason about.',
-      ],
-      [
-        'My contribution',
-        'I worked across the frontend and backend pieces of the feature, including the React interface, REST API integration and backend controller/service work.',
-      ],
-      [
-        'Engineering decisions',
-        'The work gave me practical experience thinking about how data should be shaped for a UI, how API responses affect component design, and how to keep responsibilities separated between the frontend and backend.',
-      ],
-      [
-        'What I learned',
-        'Professional engineering is not only about writing code. It is also about understanding the product context, communicating with teammates and making decisions that another engineer can maintain later.',
-      ],
-    ],
-  },
-  'expense-tracker': {
-    title: 'Expense Tracker',
-    kicker: 'Personal project · Full-stack',
-    intro:
-      'A small application that became a surprisingly useful lesson in data, APIs and application structure.',
-    role: 'Designer · Developer',
-    tags: ['Node.js', 'Express', 'Sequelize', 'PostgreSQL', 'EJS'],
-    visual: 'expense',
-    sections: [
-      [
-        'The problem',
-        'I wanted a practical project where I could work through the full lifecycle of storing, retrieving, editing and deleting real data rather than stopping at a frontend mockup.',
-      ],
-      [
-        'What I built',
-        'A full-stack expense tracker with CRUD workflows, server-rendered views, PostgreSQL persistence and Sequelize migrations.',
-      ],
-      [
-        'Engineering decisions',
-        'I used Express for the HTTP layer, Sequelize for database access and migrations, and PostgreSQL for relational persistence. The project helped me understand where validation, business logic and persistence concerns should live.',
-      ],
-      [
-        'What I learned',
-        'A “simple CRUD app” quickly exposes real engineering questions: schema changes, environment variables, validation, error handling and what happens when the data does not behave like your happy-path example.',
-      ],
-    ],
-    demo: '#',
-  },
-  neurotrack: {
-    title: 'NeuroTrack',
-    kicker: 'Currently building · Product concept',
-    intro:
-      'Exploring how software could make complex chronic-condition management feel more coherent and human.',
-    role: 'Product Engineer · Founder mindset',
-    tags: ['React', 'NestJS', 'PostgreSQL', 'AI'],
-    visual: 'neuro',
-    sections: [
-      [
-        'The idea',
-        'NeuroTrack is an upcoming AI-powered chronic disease management platform. I am approaching it as a real product rather than a simple final-year CRUD project.',
-      ],
-      [
-        'Where it is now',
-        'Concept → requirements → architecture → implementation. This page will evolve as the product moves forward, so it is intentionally transparent about what is planned versus what has actually been built.',
-      ],
-      [
-        'What I am exploring',
-        'Longitudinal data modelling, patient-facing dashboards, useful AI-assisted insights, privacy-conscious architecture and a product experience that does not overwhelm users with information.',
-      ],
-      [
-        'What I want to learn',
-        'How to take a complex domain problem from requirements gathering through system design, implementation, testing, deployment and documentation — while keeping the product useful and understandable.',
-      ],
-    ],
-  },
-};
-const id =
-  new URLSearchParams(location.search).get('id') || 'metrics-dashboard';
-const p = data[id] || data['metrics-dashboard'];
-document.title = `${p.title} — Fidelia Oko`;
-const art =
-  p.visual === 'metrics'
-    ? '<div class="metric-bars"><i></i><i></i><i></i><i></i><i></i></div><div class="metric-chart"></div>'
-    : p.visual === 'expense'
-      ? '<div class="receipt"><b>EXPENSES</b><span>€ 2,482.00</span><hr><i></i><i></i><i></i></div>'
-      : '<div class="dashboard"><div class="dash-top"></div><div class="dash-grid"><i></i><i></i><i></i><i></i></div></div>';
-document.getElementById('projectPage').innerHTML =
-  `<section class="case-hero section"><div class="container"><a class="back-link" href="projects.html">← Back to projects</a><div class="case-hero-grid"><div><p class="eyebrow">${p.kicker}</p><h1>${p.title}</h1><p class="case-intro">${p.intro}</p><div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div><div class="case-actions"><a class="button" href="#case-study">Explore case study ↓</a>${p.demo ? '<a class="button button-ghost" href="#" data-demo="expense">Live demo ↗</a>' : ''}</div></div><div class="case-art ${p.visual}"><span class="visual-badge">${p.visual === 'neuro' ? 'IN PROGRESS' : p.visual === 'metrics' ? 'PROFESSIONAL' : 'PERSONAL'}</span>${art}</div></div></div></section><section class="section case-content" id="case-study"><div class="container case-layout"><aside class="case-nav"><span>ON THIS PAGE</span><a href="#overview">Overview</a>${p.sections.map((s, i) => `<a href="#section-${i}">${s[0]}</a>`).join('')}<a href="projects.html">All projects</a></aside><article class="case-story"><div id="overview" class="story-block"><p class="eyebrow">OVERVIEW</p><h2>${p.role}</h2><p>${p.sections[0][1]}</p>${p.note ? `<div class="confidential-note"><strong>Professional work note</strong><span>${p.note}</span></div>` : ''}</div>${p.sections
-    .slice(1)
-    .map(
-      (s, i) =>
-        `<div class="story-block" id="section-${i + 1}"><p class="eyebrow">0${i + 2}</p><h2>${s[0]}</h2><p>${s[1]}</p><div class="story-visual ${p.visual}">${art}</div></div>`
-    )
-    .join(
-      ''
-    )}<div class="next-project"><span>NEXT</span><a href="projects.html">Explore the rest of the project archive →</a></div></article></div></section>`;
-document.querySelectorAll('[data-demo]').forEach((el) =>
-  el.addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('Add your real hosted demo URL to project.js when it is ready.');
-  })
-);
+const projectId = new URLSearchParams(location.search).get('id') || 'metrics-dashboard';
+const project = Object.prototype.hasOwnProperty.call(projects, projectId) ? projects[projectId] : null;
+const projectPage = document.getElementById('projectPage');
+
+function renderMetadata(project) {
+  const fields = [
+    ['Role', project.role],
+    ['Team', project.team],
+    ['Team size', project.teamSize],
+    ['Timeline', project.timeline],
+    ['Status', project.status]
+  ].filter(([, value]) => value);
+
+  return '<dl class="case-meta">' + fields.map(([label, value]) =>
+    '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>'
+  ).join('') + '</dl>';
+}
+
+function renderFigure([src, caption], label = 'Project image') {
+  return `
+    <figure class="gallery-card">
+      <div class="gallery-image">
+        <div class="gallery-placeholder"><span>${label}</span><small>Add the project image: ${src.split('/').pop()}</small></div>
+        <img src="${src}" alt="${caption}" hidden>
+      </div>
+      <figcaption>
+        ${caption}
+        <a class="text-link gallery-full-image" href="${src}" target="_blank" rel="noopener" style="display:block;margin-top:8px" hidden>View full image</a>
+      </figcaption>
+    </figure>`;
+}
+
+function renderStory(project) {
+  return project.sections.map(([heading, paragraph, extra = {}], index) => `
+    <section class="story-block" id="story-${index + 1}">
+      <h2>${heading}</h2>
+      <p>${paragraph}</p>
+      ${extra.details ? extra.details.map(([title, description]) => `
+        <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:16px">
+          <h3 style="margin:0 0 7px;font-size:16px;font-weight:600">${title}</h3>
+          <p>${description}</p>
+        </div>`).join('') : ''}
+      ${extra.image ? `<div style="margin-top:24px">${renderFigure(extra.image, heading)}</div>` : ''}
+    </section>
+  `).join('');
+}
+
+function renderGallery(project) {
+  if (!project.gallery && !project.video) return '';
+
+  return `
+    <section id="gallery" class="project-gallery">
+      ${ 
+        project.video ? 
+        `<h2>${project.video.title}</h2>
+            <figure class="project-video">
+              <video controls muted loop playsinline preload="metadata">
+                <source src="${project.video.src}" type="video/mp4">
+                Your browser does not support video playback.
+              </video>
+
+              <figcaption>
+                ${project.video.caption}
+              </figcaption>
+            </figure>`
+        : ''
+      }
+
+      ${
+        project.gallery
+          ? `
+            <h2>${project.galleryTitle || 'Project gallery'}</h2>
+            ${project.gallery.map((image, index) =>
+              renderFigure(image, 'Project view ' + (index + 1))
+            ).join('')}
+          `
+          : ''
+      }
+
+    </section>
+  `;
+}
+
+function renderCertificates(project) {
+  if (!project.certificateImages?.length) return '';
+  return `
+    <section id="certificates" class="project-gallery">
+      <h2>Certificates & recognition</h2>
+      ${project.certificateImages.map((image, index) => renderFigure(image, 'Certificate ' + (index + 1))).join('')}
+    </section>`;
+}
+
+function renderProject(project) {
+  document.title = project.title + ' — Fidelia Oko';
+  const actions = [
+    project.certificateImages?.length && `<a class="button button-primary" href="#certificates">View certificates <span aria-hidden="true">↓</span></a>`,
+    !project.certificateImages?.length && project.certificate && `<a class="button button-primary" id="certificateLink" href="${project.certificate}" target="_blank" rel="noopener">View award certificate</a>`,
+    project.demo && `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener"> ${project.demoLabel || "Try the live demo"} <span aria-hidden="true">↗</span></a>`,
+    `<a class="text-link" href="#case-story">Read project story</a>`
+  ].filter(Boolean).join('');
+  const longForm = Boolean(
+    project.gallery || project.video || project.certificateImages
+  );
+  projectPage.innerHTML = `
+    <section class="container case-heading">
+      <a href="projects.html" class="back-link">← All projects</a>
+      <div class="case-intro-grid">
+        <div>
+          <p class="eyebrow">${project.kicker}</p>
+          <h1>${project.title}</h1>
+          <p class="case-intro">${project.intro}</p>
+          <div class="case-actions">${actions}</div>
+          <p id="certificateStatus" class="asset-note" hidden></p>
+        </div>
+        <div class="case-visual work-visual ${project.visual}-visual" aria-hidden="true">${projectVisual(project)}</div>
+      </div>
+      ${renderMetadata(project)}
+      ${project.award ? `<p class="case-award"><span>AWARD</span> ${project.award}</p>` : ''}
+      ${projectTags(project, "credits")}
+    </section>
+    <section class="container case-layout ${longForm ? 'case-long' : 'case-short'}" id="case-story">
+      ${longForm ? `<aside class="case-nav" aria-label="On this page">
+        <p class="eyebrow">ON THIS PAGE</p>
+        ${project.sections.map(([heading], index) => `<a href="#story-${index + 1}">${heading}</a>`).join('')}
+        ${project.gallery ? `<a href="#gallery">${project.galleryTitle || 'Project gallery'}</a>` : ''}
+        ${project.certificateImages?.length ? '<a href="#certificates">Certificates & recognition</a>' : ''}
+      </aside>` : ''}
+      <article class="case-story">
+        ${project.note ? `<p class="confidential-note">${project.note}</p>` : ''}
+        ${renderStory(project)}
+        ${renderGallery(project)}
+        ${renderCertificates(project)}
+      </article>
+    </section>
+    <section class="container next-project">
+      <h2>More things I've made.</h2>
+      <a class="text-link" href="projects.html">Browse all projects</a>
+    </section>`;
+
+  // Empty slots stay legible until the user's actual screenshots are added.
+  document.querySelectorAll('.gallery-image img').forEach(image => {
+    function showImage() {
+      if (!image.naturalWidth) return;
+      image.hidden = false;
+      image.previousElementSibling.hidden = true;
+      const fullImageLink = image.closest("figure")?.querySelector(".gallery-full-image");
+      if (fullImageLink) fullImageLink.hidden = false;
+    }
+    image.addEventListener('load', showImage);
+    image.addEventListener('error', () => { image.hidden = true; });
+    if (image.complete) showImage();
+  });
+
+  const certificateLink = document.getElementById('certificateLink');
+  if (certificateLink && location.protocol !== 'file:') {
+    const status = document.getElementById('certificateStatus');
+    fetch(project.certificate, { method: 'HEAD' }).then(response => {
+      if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
+        throw new Error('Certificate not available yet');
+      }
+    }).catch(() => {
+      status.hidden = false;
+      status.textContent = 'Certificate will be available once the PDF is added.';
+      certificateLink.setAttribute('aria-disabled', 'true');
+      certificateLink.addEventListener('click', event => event.preventDefault());
+    });
+  }
+}
+
+if (project) {
+  renderProject(project);
+} else {
+  document.title = 'Project not found — Fidelia Oko';
+  projectPage.innerHTML = '<section class="container archive-heading"><h1>Project not found.</h1><p>This project may have moved.</p><a class="button button-primary" href="projects.html">Browse all projects</a></section>';
+}

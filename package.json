@@ -16,8 +16,5 @@
   "bugs": {
     "url": "https://github.com/phidel24/Phidel/issues"
   },
-  "homepage": "https://github.com/phidel24/Phidel#readme",
-  "devDependencies": {
-    "prettier": "^3.9.6"
-  }
+  "homepage": "https://github.com/phidel24/Phidel#readme"
 }

@@ -1,18 +1,13 @@
-# Fidelia Oko — Portfolio
+# Fidel Oko — Portfolio
 
-A responsive personal portfolio built with HTML, CSS, and JavaScript. It showcases selected projects, my engineering experience, and the way I approach building software.
+A responsive personal portfolio built with HTML, CSS and JavaScript. It showcases selected projects, my engineering experience, and the way I approach building software. No build step, framework or additional packages are needed.
 
-## Features
+### Features
 
-* Dark and light theme switching
 * Responsive layouts for mobile, tablet, and desktop
-* Scroll-based reveal animations
-* Lightweight parallax effects
 * Project case studies
 * Career timeline
 * Engineering approach and lessons learned
-* Semantic HTML and accessible UI
-* Minimal use of external dependencies
 
 ## Getting Started
 
@@ -41,8 +36,19 @@ Then visit:
 ```text
 .
 ├── index.html
-├── css/
-├── js/
-├── images/
+├── projects.html
+├── project.html
+├── styles.css
+├── script.js
+├── home.js
+├── projects.js
+├── project.js
+├── projects-data.js
+├── project-visuals.js
+├── assets/
+│   ├── images/
+│   └── videos/
+├── package.json
+├── package-lock.json
 └── README.md
 ```

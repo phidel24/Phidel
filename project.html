@@ -2,47 +2,48 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Project — Fidelia Oko</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf8f5" />
+    <meta
+      name="description"
+      content="Explore selected engineering projects by Fidel Oko."
+    />
+    <title>Project — Fidel Oko</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <div class="cursor-glow"></div>
-    <div class="noise"></div>
-    <header class="nav-wrap">
-      <nav class="nav container">
-        <a class="brand" href="index.html"
-          ><span>&lt;/&gt;</span> Fidelia Oko</a
-        >
+  <body class="home-page inner-page">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Fidel Oko home">
+          <span class="brand-mark">fo.</span>
+          <span>Fidel Oko</span>
+        </a>
         <div class="nav-links">
-          <a href="index.html#work">Work</a><a href="projects.html">Projects</a
-          ><a href="index.html#about">About</a
-          ><a href="index.html#contact">Contact</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="projects.html">All projects</a>
         </div>
-        <div class="nav-actions">
-          <button class="theme-toggle" id="themeToggle">
-            <span class="theme-icon">☼</span
-            ><span id="themeLabel">Light mode</span></button
-          ><a class="button button-small" href="index.html#contact"
-            >Let's connect ↗</a
-          >
-        </div>
+        <a class="nav-contact" href="index.html#contact">Let's talk</a>
       </nav>
     </header>
-    <main id="projectPage"></main>
-    <footer class="footer">
-      <div class="container">
-        <span>© <span id="year"></span> Fidelia Oko</span
-        ><a href="projects.html">← All projects</a>
-      </div>
-    </footer>
+
+    <main id="top" class="detail-page">
+      <div id="projectPage"><section class="container archive-heading"><h1>Project details</h1><p>If this message stays visible, the project scripts could not load. Check that the JavaScript files are in the same folder as this page, then refresh.</p><a class="text-link" href="projects.html">Back to all projects ↗</a></section></div>
+      <noscript><section class="container archive-heading"><h1>Project details</h1><p>Enable JavaScript to view this project, or <a href="projects.html">return to all projects.</a></p></section></noscript>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">fo.</span><span>Fidel Oko</span></a><span>Made with curiosity, in Berlin.</span><button type="button" class="footer-motion-toggle" aria-label="Motion" aria-pressed="false" hidden><span class="motion-switch-track" aria-hidden="true"></span><span>Motion: <span class="footer-motion-state">off</span></span></button><a href="#top">Back to top ↑</a><span>© <span id="year"></span></span></div></footer>
     <script src="script.js"></script>
+    <script src="projects-data.js"></script>
+    <script src="project-visuals.js"></script>
     <script src="project.js"></script>
   </body>
 </html>

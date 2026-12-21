@@ -2,74 +2,65 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Projects — Fidelia Oko</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf8f5" />
+    <meta
+      name="description"
+      content="Explore selected engineering projects by Fidel Oko."
+    />
+    <title>Projects — Fidel Oko</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <div class="cursor-glow"></div>
-    <div class="noise"></div>
-    <header class="nav-wrap">
-      <nav class="nav container">
-        <a class="brand" href="index.html"
-          ><span>&lt;/&gt;</span> Fidelia Oko</a
-        >
+  <body class="home-page inner-page">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Fidel Oko home">
+          <span class="brand-mark">fo.</span>
+          <span>Fidel Oko</span>
+        </a>
         <div class="nav-links">
-          <a href="index.html#work">Work</a
-          ><a href="index.html#journey">Journey</a
-          ><a href="index.html#approach">Approach</a
-          ><a href="projects.html">Projects</a
-          ><a href="index.html#contact">Contact</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="projects.html" aria-current="page">All projects</a>
         </div>
-        <div class="nav-actions">
-          <button class="theme-toggle" id="themeToggle">
-            <span class="theme-icon">☼</span
-            ><span id="themeLabel">Light mode</span></button
-          ><a class="button button-small" href="index.html#contact"
-            >Let's connect ↗</a
-          >
-        </div>
+        <a class="nav-contact" href="index.html#contact">Let's talk</a>
       </nav>
     </header>
-    <main>
-      <section class="page-hero section">
-        <div class="container">
-          <p class="eyebrow">PROJECT ARCHIVE</p>
-          <h1>Things I've <em>built, explored</em><br />and learned from.</h1>
-          <p>
-            Not everything belongs on the homepage. This is the wider collection
-            — professional work, personal projects and experiments.
-          </p>
-        </div>
+
+    <main id="top" class="archive-page">
+      <section class="container archive-heading">
+        <a class="back-link" href="index.html#work">← Back to selected work</a>
+        <p class="eyebrow">PROJECT ARCHIVE</p>
+        <h1>Things I've <em>built,</em><br> explored and learned from.</h1>
+        <p>Professional work, personal projects and team experiments.</p>
       </section>
-      <section class="section archive">
-        <div class="container">
-          <div class="filter-row">
-            <button class="filter active" data-filter="all">All</button
-            ><button class="filter" data-filter="professional">
-              Professional</button
-            ><button class="filter" data-filter="personal">Personal</button
-            ><button class="filter" data-filter="building">
-              Currently building
-            </button>
+      <section class="container archive-section" aria-label="Projects">
+        <div class="archive-toolbar">
+          <div class="filter-row" aria-label="Filter projects">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="professional" aria-pressed="false">Professional</button>
+            <button type="button" class="filter" data-filter="personal" aria-pressed="false">Personal</button>
+            <button type="button" class="filter" data-filter="team" aria-pressed="false">Team projects</button>
           </div>
-          <div class="archive-grid" id="archiveGrid"></div>
+          <p id="projectCount" class="mono-label" role="status"></p>
         </div>
+        <div id="archiveGrid" class="archive-grid"><p>If the project list does not appear, check that the JavaScript files are in the same folder as this page, then refresh.</p></div>
+        <noscript><p>Please enable JavaScript to view the project archive.</p></noscript>
       </section>
     </main>
-    <footer class="footer">
-      <div class="container">
-        <span>© <span id="year"></span> Fidelia Oko</span
-        ><a href="index.html">← Back home</a>
-      </div>
-    </footer>
+    <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">fo.</span><span>Fidel Oko</span></a><span>Made with curiosity, in Berlin.</span><button type="button" class="footer-motion-toggle" aria-label="Motion" aria-pressed="false" hidden><span class="motion-switch-track" aria-hidden="true"></span><span>Motion: <span class="footer-motion-state">off</span></span></button><a href="#top">Back to top ↑</a><span>© <span id="year"></span></span></div></footer>
     <script src="script.js"></script>
+    <script src="projects-data.js"></script>
+    <script src="project-visuals.js"></script>
     <script src="projects.js"></script>
   </body>
 </html>
