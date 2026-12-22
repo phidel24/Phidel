@@ -46,7 +46,8 @@ Then visit:
 ├── projects-data.js
 ├── project-visuals.js
 ├── assets/
-│   ├── images/
+│   ├── documents/
+│   └── images/
 │   └── videos/
 ├── package.json
 ├── package-lock.json

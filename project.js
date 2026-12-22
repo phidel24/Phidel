@@ -20,7 +20,7 @@ function renderFigure([src, caption], label = 'Project image') {
   return `
     <figure class="gallery-card">
       <div class="gallery-image">
-        <div class="gallery-placeholder"><span>${label}</span><small>Add the project image: ${src.split('/').pop()}</small></div>
+        <div class="gallery-placeholder"><span>${label}</span><small>Project image: ${src.split('/').pop()}</small></div>
         <img src="${src}" alt="${caption}" hidden>
       </div>
       <figcaption>
@@ -96,6 +96,7 @@ function renderProject(project) {
     project.certificateImages?.length && `<a class="button button-primary" href="#certificates">View certificates <span aria-hidden="true">↓</span></a>`,
     !project.certificateImages?.length && project.certificate && `<a class="button button-primary" id="certificateLink" href="${project.certificate}" target="_blank" rel="noopener">View award certificate</a>`,
     project.demo && `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener"> ${project.demoLabel || "Try the live demo"} <span aria-hidden="true">↗</span></a>`,
+    project.github && `<a class="button button-secondary" href="${project.github}" target="_blank" rel="noopener noreferrer" > View source code </a>`,
     `<a class="text-link" href="#case-story">Read project story</a>`
   ].filter(Boolean).join('');
   const longForm = Boolean(

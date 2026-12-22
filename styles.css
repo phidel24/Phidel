@@ -236,7 +236,7 @@ body.home-page button { font: inherit; }
 .hero { min-height: min(780px, calc(100svh - 82px)); padding-top: 65px; }
 .hero-bottom { padding-top: 35px; }
 .hero-bottom span:last-child { margin-left: 0; }
-.hero h1 { font-size: clamp(58px, 7.3vw, 106px); }
+.hero h1 { font-size: clamp(52px, 6.5vw, 94px); }
 .hero-side-note { width: min(265px, 95%); }
 .word-option { min-height: 36px; color: var(--muted); }
 .word-description { font-size: 12px; }
@@ -716,4 +716,58 @@ html[data-motion="off"] .case-actions .button-primary { transform: none; }
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
+}
+/* Download CV and View source code buttons styling */
+.button-secondary {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.03)
+  );
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50px;
+  min-height: 48px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.65),
+    0 3px 8px rgba(0, 0, 0, 0.06);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.button-secondary:hover {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.8),
+    0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+.hero-links {
+  flex-wrap: wrap;
+  gap: 15px;
+}
+/* Hero availability section styling */
+.hero-availability {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 510px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: #38745b;
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #38745b;
 }

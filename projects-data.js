@@ -1,80 +1,32 @@
 const projects = {
-  reverseask: {
-    title: 'ReverseAsk',
+  'streaming-chat-ui': {
+    title: 'Streaming Chat UI',
     category: 'personal',
-    kicker: 'Solo project · XDesign Hackathon',
-    summary: 'An AI companion that helps people test assumptions before making everyday decisions.',
-    intro: 'Instead of handing you an answer, ReverseAsk helps you uncover what you are taking for granted and find a small way to test it.',
-    role: 'Solo builder · Product design',
-    tags: ['AI', 'Lovable', 'ElevenLabs', 'ChatGPT'],
-    visual: 'reverseask',
-    timeline: '3.5 hours',
-    status: 'Working prototype',
-    demo: 'https://decision-flipbook.lovable.app/',
-    demoLabel: 'Try the live prototype',
-    sections: [
-      ['The idea', 'Most big decisions rest on things we never check. I wanted to build a companion that surfaces the assumptions behind a decision rather than giving people another answer.'],
-      ['How I built it', 'I shaped the concept and prompts with ChatGPT, built the working prototype in Lovable, and integrated ElevenLabs speech-to-text so people could describe decisions by speaking as well as typing. The experience suggests small, low-risk experiments and lets people reflect on what they find.'],
-      ['What I learned', 'I built ReverseAsk solo in 3.5 hours at the XDesign Hackathon at CODE. I learned how quickly an idea can move from concept to prototype when design thinking and AI tools work together. Next time, I would also set aside time to prepare the pitch.']
-    ]
-  },
-  'metrics-dashboard': {
-    title: 'Metrics Dashboard',
-    category: 'professional',
-    summary: 'A production dashboard helping support teams understand activity and performance across product verticals.',
-    kicker: 'Professional project · Remarkable AI(Chatdesk)',
-    intro: 'Turning operational data into something teams could actually use.',
-    role: 'Software Engineer',
-    tags: ['React', 'Groovy', 'REST APIs'],
-    visual: 'metrics',
-    note: 'This was professional work completed at Remarkable AI. The case study intentionally excludes proprietary information, internal screenshots, customer data and private implementation details.',
-    sections: [
+    kicker: 'Personal project · Frontend engineering',
+    summary: 'A React chat interface that streams AI responses in real time, with live token speed and cancellation.',
+    intro: 'A chat interface built around real-time response streaming. Responses appear incrementally as tokens arrive over a live Server-Sent Events (SSE) connection, rather than through a simulated typing animation.',
+    role: 'Developer',
+    tags: ['React', 'Vite', 'SSE', 'Edge Functions'],
+    visual: 'streaming',
+    demo: 'https://streaming-chat-ui-ten.vercel.app/',
+    demoLabel: 'Try the live demo',
+    github: 'https://github.com/phidel24/streaming-chat-ui',
+    galleryTitle: 'Exploring streaming responses',
+    gallery: [
       [
-        'The problem',
-        'Support activity can be difficult to understand when information is spread across different product verticals. The dashboard was designed to make operational metrics easier to see and reason about.',
-      ],
-      [
-        'My contribution',
-        'I worked across the frontend and backend pieces of the feature, including the React interface, REST API integration and backend controller/service work.',
-      ],
-      [
-        'Engineering decisions',
-        'The work gave me practical experience thinking about how data should be shaped for a UI, how API responses affect component design, and how to keep responsibilities separated between the frontend and backend.',
-      ],
-      [
-        'What I learned',
-        'Professional engineering is not only about writing code. It is also about understanding the product context, communicating with teammates and making decisions that another engineer can maintain later.',
-      ],
+        'assets/images/streaming-chat-ui-image.png',
+        'The chat interface streams AI responses in real time, with live token speed and cancellation.'],
     ],
-  },
-  'expense-tracker': {
-    title: 'Expense Tracker',
-    category: 'personal',
-    summary: 'A full-stack expense tracker with CRUD workflows, server-rendered views and relational data.',
-    kicker: 'Personal project · Full-stack',
-    intro:
-      'A small application that became a surprisingly useful lesson in data, APIs and application structure.',
-    role: 'Designer · Developer',
-    tags: ['Node.js', 'Express', 'Sequelize', 'PostgreSQL', 'EJS'],
-    visual: 'expense',
     sections: [
-      [
-        'The problem',
-        'I wanted a practical project where I could work through the full lifecycle of storing, retrieving, editing and deleting real data rather than stopping at a frontend mockup.',
-      ],
       [
         'What I built',
-        'A full-stack expense tracker with CRUD workflows, server-rendered views, PostgreSQL persistence and Sequelize migrations.',
+        'A React-based chat interface connected to an Edge Function. It renders incoming response tokens as they arrive, displays live tokens per second, and gives users the ability to stop generation.'
       ],
       [
         'Engineering decisions',
-        'I used Express for the HTTP layer, Sequelize for database access and migrations, and PostgreSQL for relational persistence. The project helped me understand where validation, business logic and persistence concerns should live.',
-      ],
-      [
-        'What I learned',
-        'A “simple CRUD app” quickly exposes real engineering questions: schema changes, environment variables, validation, error handling and what happens when the data does not behave like your happy-path example.',
-      ],
-    ],
+        'I used Server-Sent Events to deliver incremental response data to the frontend. The interface handles streaming state, cancellation and errors so that the conversation remains responsive even when a request is interrupted.'
+      ]
+    ]
   },
   porsche: {
     title: 'Porsche Digital Campus Challenge',
@@ -137,32 +89,82 @@ const projects = {
       ['assets/images/PDC-certificate-of-participation.png', 'Porsche Digital Campus Challenge certificate.']
     ]
   },
-  'streaming-chat-ui': {
-    title: 'Streaming Chat UI',
-    category: 'personal',
-    kicker: 'Personal project · Frontend engineering',
-    summary: 'A React chat interface that streams AI responses in real time, with live token speed and cancellation.',
-    intro: 'A chat interface built around real-time response streaming. Responses appear incrementally as tokens arrive over a live Server-Sent Events (SSE) connection, rather than through a simulated typing animation.',
-    role: 'Developer',
-    tags: ['React', 'Vite', 'SSE', 'Edge Functions'],
-    visual: 'streaming',
-    demo: 'https://streaming-chat-ui-ten.vercel.app/',
-    demoLabel: 'Try the live demo',
-    galleryTitle: 'Exploring streaming responses',
-    gallery: [
-      [
-        'assets/images/streaming-chat-ui-image.png',
-        'The chat interface streams AI responses in real time, with live token speed and cancellation.'],
-    ],
+  'metrics-dashboard': {
+    title: 'Metrics Dashboard',
+    category: 'professional',
+    summary: 'A production dashboard helping support teams understand activity and performance across product verticals.',
+    kicker: 'Professional project · Remarkable AI(Chatdesk)',
+    intro: 'Turning operational data into something teams could actually use.',
+    role: 'Software Engineer',
+    tags: ['React', 'Groovy', 'REST APIs'],
+    visual: 'metrics',
+    note: 'This was professional work completed at Remarkable AI. The case study intentionally excludes proprietary information, internal screenshots, customer data and private implementation details.',
     sections: [
       [
-        'What I built',
-        'A React-based chat interface connected to an Edge Function. It renders incoming response tokens as they arrive, displays live tokens per second, and gives users the ability to stop generation.'
+        'The problem',
+        'Support activity can be difficult to understand when information is spread across different product verticals. The dashboard was designed to make operational metrics easier to see and reason about.',
+      ],
+      [
+        'My contribution',
+        'I worked across the frontend and backend pieces of the feature, including the React interface, REST API integration and backend controller/service work.',
       ],
       [
         'Engineering decisions',
-        'I used Server-Sent Events to deliver incremental response data to the frontend. The interface handles streaming state, cancellation and errors so that the conversation remains responsive even when a request is interrupted.'
-      ]
+        'The work gave me practical experience thinking about how data should be shaped for a UI, how API responses affect component design, and how to keep responsibilities separated between the frontend and backend.',
+      ],
+      [
+        'What I learned',
+        'Professional engineering is not only about writing code. It is also about understanding the product context, communicating with teammates and making decisions that another engineer can maintain later.',
+      ],
+    ],
+  },
+  'expense-tracker': {
+    title: 'Expense Tracker',
+    category: 'personal',
+    summary: 'A full-stack expense tracker with CRUD workflows, server-rendered views and relational data.',
+    kicker: 'Personal project · Full-stack',
+    intro:
+      'A small application that became a surprisingly useful lesson in data, APIs and application structure.',
+    role: 'Designer · Developer',
+    tags: ['Node.js', 'Express', 'Sequelize', 'PostgreSQL', 'EJS'],
+    visual: 'expense',
+    github: 'https://github.com/phidel24/My-Expense-Tracker',
+    sections: [
+      [
+        'The problem',
+        'I wanted a practical project where I could work through the full lifecycle of storing, retrieving, editing and deleting real data rather than stopping at a frontend mockup.',
+      ],
+      [
+        'What I built',
+        'A full-stack expense tracker with CRUD workflows, server-rendered views, PostgreSQL persistence and Sequelize migrations.',
+      ],
+      [
+        'Engineering decisions',
+        'I used Express for the HTTP layer, Sequelize for database access and migrations, and PostgreSQL for relational persistence. The project helped me understand where validation, business logic and persistence concerns should live.',
+      ],
+      [
+        'What I learned',
+        'A “simple CRUD app” quickly exposes real engineering questions: schema changes, environment variables, validation, error handling and what happens when the data does not behave like your happy-path example.',
+      ],
+    ],
+  },
+  reverseask: {
+    title: 'ReverseAsk',
+    category: 'personal',
+    kicker: 'Solo project · XDesign Hackathon',
+    summary: 'An AI companion that helps people test assumptions before making everyday decisions.',
+    intro: 'Instead of handing you an answer, ReverseAsk helps you uncover what you are taking for granted and find a small way to test it.',
+    role: 'Solo builder · Product design',
+    tags: ['AI', 'Lovable', 'ElevenLabs', 'ChatGPT'],
+    visual: 'reverseask',
+    timeline: '3.5 hours',
+    status: 'Working prototype',
+    demo: 'https://decision-flipbook.lovable.app/',
+    demoLabel: 'Try the live prototype',
+    sections: [
+      ['The idea', 'Most big decisions rest on things we never check. I wanted to build a companion that surfaces the assumptions behind a decision rather than giving people another answer.'],
+      ['How I built it', 'I shaped the concept and prompts with ChatGPT, built the working prototype in Lovable, and integrated ElevenLabs speech-to-text so people could describe decisions by speaking as well as typing. The experience suggests small, low-risk experiments and lets people reflect on what they find.'],
+      ['What I learned', 'I built ReverseAsk solo in 3.5 hours at the XDesign Hackathon at CODE. I learned how quickly an idea can move from concept to prototype when design thinking and AI tools work together. Next time, I would also set aside time to prepare the pitch.']
     ]
   },
   'firewatch': {
@@ -178,6 +180,7 @@ const projects = {
   visual: 'firewatch',
   demo: 'https://firewatchgame-remake-phidel.netlify.app/',
   demoLabel: 'Explore the live website',
+  github: 'https://github.com/Fideludu/Firewatch-Campo-Santo-game',
   galleryTitle: 'Exploring layered parallax',
   gallery: [
     [
